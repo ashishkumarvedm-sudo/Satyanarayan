@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satyame AI — Demo</title>
+<style>
+:root{--bg:#0b1020;--panel:#131b31;--panel2:#1a2540;--text:#f5f7ff;--muted:#a9b5d1;--accent:#7c5cff;--accent2:#22c7a9;--border:#2a3655}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#202552 0,#0b1020 45%);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);min-height:100vh}
+.wrap{max-width:1050px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#7c5cff,#22c7a9);display:grid;place-items:center;font-size:23px;font-weight:900}.brand h1{font-size:22px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.pill{border:1px solid var(--border);border-radius:999px;padding:8px 12px;color:#cbd5f0;font-size:12px}
+.hero{padding:25px;border:1px solid var(--border);border-radius:24px;background:linear-gradient(120deg,rgba(124,92,255,.18),rgba(34,199,169,.08));margin-bottom:18px}.hero h2{font-size:clamp(25px,5vw,40px);line-height:1.12;margin:0 0 10px}.hero p{color:var(--muted);margin:0;max-width:650px}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.card{background:rgba(19,27,49,.94);border:1px solid var(--border);border-radius:20px;padding:20px}.card h3{margin:0 0 16px;font-size:18px}.tabs{display:flex;gap:8px;margin-bottom:15px}.tab{background:#202b48;border:1px solid var(--border);color:#dbe2f7;border-radius:11px;padding:10px 13px;cursor:pointer}.tab.active{background:var(--accent);border-color:transparent;color:white}.label{display:block;font-size:13px;color:#c5cee5;margin:14px 0 7px}textarea,input,select{width:100%;border:1px solid var(--border);background:#0c1326;color:var(--text);padding:12px;border-radius:11px;font:inherit;outline:none}textarea{resize:vertical;min-height:92px}select{cursor:pointer}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{width:100%;border:0;border-radius:12px;padding:13px 15px;font-weight:750;font-size:15px;cursor:pointer;color:white;background:linear-gradient(100deg,var(--accent),#5d7bff);margin-top:16px}.btn.secondary{background:#24304e;border:1px solid var(--border);margin-top:9px}.btn:disabled{opacity:.6;cursor:wait}.preview{min-height:270px;background:linear-gradient(145deg,#151d39,#0b1328);border:1px dashed #46527a;border-radius:16px;display:grid;place-items:center;text-align:center;padding:20px;overflow:hidden}.preview .big{font-size:42px;margin-bottom:9px}.preview p{color:var(--muted);margin:6px 0;font-size:13px}.fake-video{width:100%;aspect-ratio:16/9;border-radius:12px;background:linear-gradient(130deg,#161d49,#5935a9 48%,#1d9e9a);display:grid;place-items:center;position:relative;overflow:hidden}.fake-video:before{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.15);filter:blur(2px);right:-20px;top:-40px}.play{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#ffffff30;border:1px solid #ffffff70;font-size:22px;z-index:1}.status{display:none;margin-top:12px;padding:12px;border-radius:12px;background:#172b3c;border:1px solid #285c61;color:#baf5e9;font-size:13px}.status.show{display:block}.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.plan{border:1px solid var(--border);border-radius:13px;padding:13px;background:#10182c}.plan strong{display:block;font-size:19px}.plan small{color:var(--muted)}.fine{font-size:11px;color:#8996b6;line-height:1.5;margin-top:14px}.footer{text-align:center;color:#7f8cab;font-size:11px;margin:18px 0 5px}
+@media(max-width:740px){.grid{grid-template-columns:1fr}.wrap{padding:14px}.hero{padding:20px}.top{align-items:flex-start}.row{grid-template-columns:1fr}.pill{max-width:135px;text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">S</div><div><h1>Satyame AI</h1><p>AI Video & Photo Studio · Demo</p></div></div>
+    <div class="pill" id="accountBadge">Guest account</div>
+  </header>
+  <section class="hero">
+    <h2>Apni soch ko video mein badaliye.</h2>
+    <p>15-second AI video concept, 16:9 YouTube format, aur AI photo studio — Satyame AI ka clickable demo.</p>
+  </section>
+  <div class="grid">
+    <section class="card">
+      <h3>Create something</h3>
+      <div class="tabs"><button class="tab active" id="videoTab" onclick="setMode('video')">🎬 AI Video</button><button class="tab" id="photoTab" onclick="setMode('photo')">🖼️ AI Photo</button></div>
+      <label class="label" for="prompt">Aap kya banana chahte hain?</label>
+      <textarea id="prompt" placeholder="Jaise: Bharat ke pahadon par sunrise, cinematic camera movement..."></textarea>
+      <div class="row">
+        <div><label class="label" for="ratio">Aspect ratio</label><select id="ratio"><option>16:9 · YouTube</option><option>9:16 · Shorts/Reels</option><option>1:1 · Square</option></select></div>
+        <div><label class="label" for="quality">Quality</label><select id="quality"><option>High quality · up to 1080p*</option><option>Standard preview</option></select></div>
+      </div>
+      <div id="durationWrap"><label class="label" for="duration">Video duration</label><select id="duration"><option>15 seconds</option></select></div>
+      <button class="btn" id="generateBtn" onclick="generate()">Generate demo</button>
+      <button class="btn secondary" onclick="loginOwner()">Owner demo login</button>
+      <div class="status" id="status"></div>
+      <p class="fine">*Yeh abhi interface demo hai. Generate button sample preview banata hai; asli AI generation ke liye video/image model API aur backend jodna hoga.</p>
+    </section>
+    <section class="card">
+      <h3>Preview</h3>
+      <div class="preview" id="preview"><div><div class="big">✦</div><strong>Aapka preview yahan dikhega</strong><p>Prompt likhkar “Generate demo” dabayein.</p></div></div>
+      <div class="plans">
+        <div class="plan"><strong>₹100</strong><small>Other users · 2 days access</small></div>
+        <div class="plan"><strong>Free ∞</strong><small>Owner account · demo rules</small></div>
+      </div>
+      <p class="fine">Payment is not collected in this demo. Recharge, user accounts, secure owner verification, and usage limits are not connected yet.</p>
+    </section>
+  </div>
+  <div class="footer">Satyame AI · Concept demo · Not a live generation service</div>
+</div>
+<script>
+let mode='video', owner=false;
+const ownerEmail='ashishkumaryedm@gmail.com';
+function setMode(m){mode=m;document.getElementById('videoTab').classList.toggle('active',m==='video');document.getElementById('photoTab').classList.toggle('active',m==='photo');document.getElementById('durationWrap').style.display=m==='video'?'block':'none';document.getElementById('generateBtn').textContent=m==='video'?'Generate 15-sec video demo':'Generate photo demo';}
+function loginOwner(){const email=prompt('Owner demo login ke liye email daalein:');if(!email)return;if(email.trim().toLowerCase()===ownerEmail){owner=true;document.getElementById('accountBadge').textContent='Owner · Unlimited demo';showStatus('Owner demo mode active. Is prototype mein email check sirf demonstration ke liye hai; live app mein secure server authentication zaroori hai.');}else{owner=false;document.getElementById('accountBadge').textContent='Guest account';showStatus('Guest mode. Live app ke plan ke mutabik ₹100 / 2 days access chahiye hoga. Demo mein payment nahi li ja rahi.');}}
+function showStatus(t){const s=document.getElementById('status');s.textContent=t;s.classList.add('show');}
+function generate(){const p=document.getElementById('prompt').value.trim();if(!p){showStatus('Pehle apna prompt likhiye.');document.getElementById('prompt').focus();return;}const b=document.getElementById('generateBtn');b.disabled=true;b.textContent='Demo preview bana rahe hain…';setTimeout(()=>{const preview=document.getElementById('preview');if(mode==='video'){preview.innerHTML='<div style="width:100%"><div class="fake-video"><div class="play">▶</div></div><strong style="display:block;margin-top:12px">15-second video concept</strong><p>'+escapeHtml(p)+'</p><p>'+escapeHtml(document.getElementById('ratio').value)+' · '+escapeHtml(document.getElementById('quality').value)+'</p></div>';}else{preview.innerHTML='<div style="width:100%"><div class="fake-video" style="aspect-ratio:1/1;max-width:240px;margin:auto"><div class="big">✧</div></div><strong style="display:block;margin-top:12px">AI photo concept</strong><p>'+escapeHtml(p)+'</p></div>';}showStatus('Demo preview ready! Yeh sample visual hai, asli AI-generated video/photo nahi.');b.disabled=false;b.textContent=mode==='video'?'Generate 15-sec video demo':'Generate photo demo';},650);}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script>
+</body>
+</html>
